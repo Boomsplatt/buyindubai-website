@@ -47,7 +47,7 @@ export const stats = [
   { big: '10-year', label: 'Golden Visa when you buy AED 2M or more', take: 'For a lot of my clients, this is the real prize.' },
   { big: '0%', label: 'annual property tax', take: 'Your holding costs are mostly the building’s service charge. Ask me what that is before you buy.' },
   { big: '4%', label: 'one-off transfer fee', take: 'About the same as stamp duty back home, but you pay it once and that’s it.' },
-  { big: 'USD peg', label: 'the dirham has tracked the US dollar since 1997', take: 'Your rent is effectively in US dollars, a nice hedge for an Aussie.' },
+  { big: 'Tied to the US$', label: 'one US dollar has bought 3.67 dirham since 1997', take: 'Your rent is effectively paid in US dollars, a handy safety net if the Aussie dollar drops.' },
 ];
 export const statsSource = 'Population: Dubai Statistics Center via Gulf News, Nov 2026. Transactions: Dubai Land Department via WAM, 2025.';
 
