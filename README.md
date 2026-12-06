@@ -21,7 +21,7 @@ Branch `main` = LIVE. Any other branch gets its own preview URL.
 | NOTIFY_EMAIL | Where "ready to talk" alerts go |
 | SENDER_EMAIL | A verified Brevo sender address |
 
-D1 binding `DB` → database `buyindubai-leads`. Create tables with `migrations/0001_init.sql`.
+D1 binding `DB` → database `buyindubai-leads`, added in the Cloudflare dashboard (Pages project > Settings > Bindings), not in a wrangler.toml. Create tables with `migrations/0001_init.sql`. Until it is bound, the forms still work: they skip the database and send straight to Brevo.
 
 ## Where things are
 - `src/data/site.ts`: contact details, licences, figures (single source of truth)
