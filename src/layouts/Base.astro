@@ -1,14 +1,43 @@
 ---
 // Shared shell: head tags, analytics, header, footer, WhatsApp button.
-import { site } from '../data/site';
+import { site, tracking } from '../data/site';
 import '../styles/global.css';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import Flags from '../components/Flags.astro';
-interface Props { title: string; description: string; noindex?: boolean }
-const { title, description, noindex = false } = Astro.props;
-const gaId = import.meta.env.PUBLIC_GA_ID; // set in Cloudflare Pages env vars
-const clarityId = import.meta.env.PUBLIC_CLARITY_ID;
+// lead: set on thank-you pages; fires a GA4 generate_lead event so each enquiry type counts as a key event.
+// schema: extra JSON-LD objects for this page (e.g. the homepage FAQ).
+interface Props { title: string; description: string; noindex?: boolean; lead?: string; schema?: object[] }
+const { title, description, noindex = false, lead, schema = [] } = Astro.props;
+const gaId = tracking.gaId || import.meta.env.PUBLIC_GA_ID;
+const clarityId = tracking.clarityId || import.meta.env.PUBLIC_CLARITY_ID;
+const gscVerification = tracking.gscVerification || import.meta.env.PUBLIC_GSC_VERIFICATION;
+const home = new URL('/', Astro.site).href;
+// Who Craig is, in a form Google reads. Facts only from site.ts.
+const agent = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  '@id': `${home}#craig`,
+  name: site.fullName,
+  alternateName: [site.person + ' Rosevear', 'Rosie Rosevear', site.name],
+  url: home,
+  image: new URL('/og-image.jpg', Astro.site).href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  description: `${site.tagline}. Helps Australians buy, invest and move to Dubai.`,
+  slogan: site.promise,
+  email: site.email,
+  telephone: [site.phoneAUIntl, '+' + site.whatsapp],
+  address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
+  areaServed: [{ '@type': 'City', name: 'Dubai' }, { '@type': 'Country', name: 'Australia' }],
+  knowsLanguage: 'en-AU',
+  hasCredential: site.licences.map((l) => ({
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'license',
+    name: `${l.market} ${l.label} ${l.number}`,
+  })),
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${home}#website`, name: site.name, url: home, inLanguage: 'en-AU', publisher: { '@id': `${home}#craig` } };
+const jsonLd = noindex ? [] : [agent, website, ...schema];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("G'day Craig, I found you on buyindubai.com.au and have a question about Dubai.")}`;
 ---
@@ -24,6 +53,8 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("G'day Crai
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:locale" content="en_AU" />
   <meta property="og:url" content={canonical} />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
@@ -34,6 +65,8 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("G'day Crai
   <meta property="og:image:alt" content="Craig 'Rosie' Rosevear on the beach in front of the Burj Al Arab. Buy In Dubai." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="sitemap" href="/sitemap-index.xml" />
+  {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
+  {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   {gaId && (
     <>
       <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
@@ -44,6 +77,7 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("G'day Crai
         gtag('js', new Date());
         gtag('config', gaId);
       </script>
+      {lead && <script is:inline define:vars={{ lead }}>gtag('event', 'generate_lead', { form_type: lead });</script>}
     </>
   )}
   {clarityId && (

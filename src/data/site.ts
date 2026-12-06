@@ -22,6 +22,14 @@ export const site = {
   invitation: 'No obligation. Just an honest conversation.',
 };
 
+// Tracking and search IDs. These are public (they show in every page's source), so they live here, not in secrets.
+// Leave blank until Craig sends them; a blank ID means that tag is simply left out.
+export const tracking = {
+  gaId: '',              // Google Analytics 4 Measurement ID, e.g. 'G-ABC123XYZ'
+  clarityId: '',         // Microsoft Clarity project ID
+  gscVerification: '',   // Google Search Console HTML-tag code (only if not verified through Google Analytics)
+};
+
 export const yields = {
   asAt: 'Dubai: Property Monitor, Nov 2026. Australia: Cotality, 30 Nov 2026.',
   dubaiApartments: '6.96%',

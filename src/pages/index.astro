@@ -7,8 +7,9 @@ import { Image } from 'astro:assets';
 import hero from '../assets/craig-hero.png';
 import downtown from '../assets/craig-downtown.jpg';
 import { site, yields, comparison, stats, statsSource, faqs } from '../data/site';
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<Base title="Buy In Dubai | Dubai property, explained by an Aussie who lives there" description="Craig 'Rosie' Rosevear helps Australians buy, invest and move to Dubai. Straight answers, real numbers, licensed in Dubai, NSW and California.">
+<Base schema={[faqSchema]} title="Buy In Dubai | Dubai property, explained by an Aussie who lives there" description="Craig 'Rosie' Rosevear helps Australians buy, invest and move to Dubai. Straight answers, real numbers, licensed in Dubai, NSW and California.">
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
