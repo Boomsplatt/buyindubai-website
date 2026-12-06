@@ -46,3 +46,13 @@ test('Playbook email links to the PDF and escapes the name', () => {
   assert.match(m.html, /https:\/\/buyindubai\.com\.au\/downloads\/The-Dubai-Playbook-2027\.pdf/);
   assert.ok(!m.html.includes('<b>Sam</b>'));
 });
+
+test('call request needs phone, city and two day/time options; no consent box', () => {
+  const bad = validate({ type: 'call', name: 'Jo', email: 'jo@example.com' });
+  assert.deepEqual(Object.keys(bad.errors).sort(), ['city', 'day1', 'day2', 'phone', 'time1', 'time2']);
+  const good = validate({ type: 'call', name: 'Jo', email: 'jo@example.com', phone: '+61 400 000 000', city: 'Perth', day1: '2026-12-10', time1: '18:30', day2: '2026-12-11', time2: '09:00' });
+  assert.equal(good.ok, true);
+  assert.equal(good.value.stage, 'ready');
+  assert.equal(good.value.answers.city, 'Perth');
+  assert.match(good.value.answers.option1, /2026-12-10 at 18:30/);
+});

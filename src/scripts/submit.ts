@@ -27,7 +27,7 @@ export async function submitEnquiry(form: HTMLFormElement, input: any, validate:
   const btn = form.querySelector<HTMLButtonElement>('[type=submit]');
   if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
   window.gtag?.('event', 'form_attempt', { form_type: value.type });
-  const thanks = value.type === 'playbook' ? '/thank-you-playbook' : value.stage === 'ready' ? '/thank-you-call' : '/thank-you-check';
+  const thanks = value.type === 'playbook' ? '/thank-you-playbook' : value.type === 'call' ? '/thank-you-booking' : value.stage === 'ready' ? '/thank-you-call' : '/thank-you-check';
   try {
     const res = await fetch('/api/enquiry', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...input, utm: utm(), landing: location.pathname }) });
     if (res.status === 422) {

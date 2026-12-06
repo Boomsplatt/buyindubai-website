@@ -31,7 +31,8 @@ export async function onRequestPost({ request, env }) {
   let notify = 0;
   let playbook = 0;
   if (env.BREVO_API_KEY) {
-    const lists = [Number(value.type === 'playbook' ? env.BREVO_LIST_PLAYBOOK : env.BREVO_LIST_CHECK)].filter(Boolean);
+    const listId = value.type === 'playbook' ? env.BREVO_LIST_PLAYBOOK : value.type === 'call' ? (env.BREVO_LIST_CALL || env.BREVO_LIST_CHECK) : env.BREVO_LIST_CHECK;
+    const lists = [Number(listId)].filter(Boolean);
     const attributes = { FIRSTNAME: value.name, STAGE: value.stage, ...Object.fromEntries(Object.entries(value.answers).map(([k, v]) => [`CHECK_${k.toUpperCase()}`, v])) };
     if (value.phone) attributes.WHATSAPP = value.phone;
     try {
@@ -50,7 +51,7 @@ export async function onRequestPost({ request, env }) {
             sender: { email: env.SENDER_EMAIL, name: 'Buy In Dubai website' },
             to: [{ email: env.NOTIFY_EMAIL }],
             replyTo: { email: value.email, name: value.name },
-            subject: `Ready to talk: ${value.name}`,
+            subject: value.type === 'call' ? `Call request: ${value.name} (${value.answers.city})` : `Ready to talk: ${value.name}`,
             htmlContent: `<p><b>${esc(value.name)}</b> wants to talk.<br>${esc(value.email)}<br>${esc(value.phone)}</p><p>${lines}</p>`,
           }),
         });

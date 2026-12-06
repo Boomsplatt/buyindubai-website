@@ -108,3 +108,14 @@ table.compare{width:100%;border-collapse:collapse;margin:16px 0;font-size:.97rem
 .lic-box{display:flex;gap:14px;align-items:flex-start;background:var(--sand);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;margin:16px 0}.lic-box p{margin:0}.lic-box .flags{flex:none;margin-top:3px}
 @media(max-width:480px){.lic-box{flex-direction:column;gap:8px}}
 .footer-lic{color:#fff}.footer-lic .flags{margin-right:8px}
+/* Book a call page */
+.book-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.book-intro .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:center 18%;margin-bottom:12px}
+.book-wrap .check{margin:0}
+.book-hint{font-weight:700;color:var(--navy);margin:6px 0 10px}
+.book-slot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;border:1px solid var(--line);border-radius:10px;padding:12px 12px 0;margin-bottom:12px;position:relative}
+.book-label{grid-column:1/-1;font-size:.85rem;font-weight:700;color:var(--gold-2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.field textarea{padding:10px 14px;border:2px solid var(--line);border-radius:10px;font:inherit;font-size:1rem}
+.field textarea:focus{outline:none;border-color:var(--gold)}
+.field input[type=date],.field input[type=time]{width:100%;min-width:0;-webkit-appearance:none;appearance:none;background:#fff;color:var(--ink)}
+@media(max-width:860px){.book-wrap{grid-template-columns:minmax(0,1fr);gap:24px}}

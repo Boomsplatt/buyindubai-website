@@ -23,7 +23,7 @@ export function cleanPhone(raw) {
 // Returns { ok, errors: {field: message}, value } — every reason is specific.
 export function validate(input) {
   const errors = {};
-  const type = input.type === 'playbook' ? 'playbook' : 'check';
+  const type = input.type === 'playbook' ? 'playbook' : input.type === 'call' ? 'call' : 'check';
   const name = String(input.name || '').trim();
   const email = String(input.email || '').trim().toLowerCase();
   const phone = cleanPhone(input.phone);
@@ -31,7 +31,7 @@ export function validate(input) {
   if (name.length > 80) errors.name = 'That name looks too long.';
   if (!EMAIL_RE.test(email)) errors.email = 'Please check your email address, it looks incomplete.';
   if (phone && phone.replace(/\D/g, '').length < 8) errors.phone = 'That number looks short. Include the country code, e.g. +61.';
-  if (input.consent !== true && input.consent !== 'on' && input.consent !== 'true') errors.consent = 'Please tick the box so I can send you the Playbook.';
+  if (type !== 'call' && input.consent !== true && input.consent !== 'on' && input.consent !== 'true') errors.consent = 'Please tick the box so I can send you the Playbook.';
   const answers = {};
   if (type === 'check') {
     for (const { key, options } of QUESTIONS) {
@@ -40,13 +40,34 @@ export function validate(input) {
       else answers[key] = v;
     }
   }
-  const stage = type === 'check' ? (STAGES[answers.next] || 'exploring') : 'browsing';
+  if (type === 'call') {
+    if (!phone) errors.phone = 'Please add a phone or WhatsApp number so I can call you.';
+    const city = String(input.city || '').trim();
+    if (city.length < 2) errors.city = "Please tell me which city you're in, so I get the time zone right.";
+    else answers.city = city.slice(0, 80);
+    for (const n of [1, 2]) {
+      const day = String(input[`day${n}`] || '').trim();
+      const time = String(input[`time${n}`] || '').trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) errors[`day${n}`] = 'Please pick a day.';
+      if (!/^\d{2}:\d{2}$/.test(time)) errors[`time${n}`] = 'Please pick a time.';
+      if (!errors[`day${n}`] && !errors[`time${n}`]) answers[`option${n}`] = `${day} at ${time} (their time)`;
+    }
+    const note = String(input.note || '').trim();
+    if (note) answers.topic = note.slice(0, 500);
+  }
+  const stage = type === 'call' ? 'ready' : type === 'check' ? (STAGES[answers.next] || 'exploring') : 'browsing';
   return { ok: Object.keys(errors).length === 0, errors, value: { type, name, email, phone, answers, stage } };
 }
 
 export function whatsappText(value) {
   const lines = [`G'day Craig, it's ${value.name || 'me'} from buyindubai.com.au.`];
   if (value.type === 'playbook') lines.push('Could you send me The Dubai Playbook?');
+  if (value.type === 'call') {
+    lines.push("I'd like to book a call.");
+    if (value.answers?.city) lines.push(`I'm in ${value.answers.city}.`);
+    for (const k of ['option1', 'option2']) if (value.answers?.[k]) lines.push(`Option: ${value.answers[k]}`);
+    if (value.answers?.topic) lines.push(`About: ${value.answers.topic}`);
+  }
   for (const { key, q } of QUESTIONS) if (value.answers?.[key]) lines.push(`${q} ${value.answers[key]}`);
   if (value.email) lines.push(`Email: ${value.email}`);
   return lines.join('\n');

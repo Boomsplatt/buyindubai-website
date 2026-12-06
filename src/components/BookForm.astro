@@ -1,0 +1,39 @@
+---
+---
+<form class="check" id="book-form" novalidate>
+  <h3>Request a 20-minute call</h3>
+  <div class="field"><label for="b-name">First name</label><input id="b-name" name="name" autocomplete="given-name" required /><span class="err" data-err="name"></span></div>
+  <div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" inputmode="email" required /><span class="err" data-err="email"></span></div>
+  <div class="field"><label for="b-phone">Phone or WhatsApp</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" placeholder="+61 4xx xxx xxx" required /><span class="err" data-err="phone"></span></div>
+  <div class="field"><label for="b-city">Which city are you in?</label><input id="b-city" name="city" autocomplete="address-level2" placeholder="e.g. Brisbane" required /><span class="err" data-err="city"></span></div>
+  <p class="book-hint">Give me two times that suit you, in your local time. I'll confirm one.</p>
+  <div class="book-slot">
+    <span class="book-label">Option 1</span>
+    <div class="field"><label for="b-day1">Day</label><input id="b-day1" name="day1" type="date" required /><span class="err" data-err="day1"></span></div>
+    <div class="field"><label for="b-time1">Time</label><input id="b-time1" name="time1" type="time" step="900" required /><span class="err" data-err="time1"></span></div>
+  </div>
+  <div class="book-slot">
+    <span class="book-label">Option 2</span>
+    <div class="field"><label for="b-day2">Day</label><input id="b-day2" name="day2" type="date" required /><span class="err" data-err="day2"></span></div>
+    <div class="field"><label for="b-time2">Time</label><input id="b-time2" name="time2" type="time" step="900" required /><span class="err" data-err="time2"></span></div>
+  </div>
+  <div class="field"><label for="b-note">What would you like to talk about? (optional)</label><textarea id="b-note" name="note" rows="3"></textarea></div>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+  <p class="err" data-err="form"></p>
+  <button type="submit" class="btn" style="width:100%">Request my call</button>
+  <p class="small center" style="margin-top:12px">No obligation. Just an honest conversation.</p>
+</form>
+<script>
+  import { validate } from '../../functions/lib/enquiry.js';
+  import { submitEnquiry } from '../scripts/submit';
+  const form = document.getElementById('book-form') as HTMLFormElement;
+  const today = new Date().toISOString().slice(0, 10);
+  form.querySelectorAll<HTMLInputElement>('input[type=date]').forEach((d) => (d.min = today));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const input: Record<string, unknown> = { type: 'call' };
+    for (const k of ['name', 'email', 'phone', 'city', 'day1', 'time1', 'day2', 'time2', 'note', 'website']) input[k] = fd.get(k);
+    submitEnquiry(form, input, validate);
+  });
+</script>

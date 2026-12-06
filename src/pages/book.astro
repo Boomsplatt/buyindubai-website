@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import BookForm from '../components/BookForm.astro';
+import { Image } from 'astro:assets';
+import hero from '../assets/craig-hero.png';
+import { site } from '../data/site';
+---
+<Base title="Book a call with Craig | Buy In Dubai" description="Request a free 20-minute call with Craig 'Rosie' Rosevear, an Aussie property agent living in Dubai. No obligation.">
+  <section class="hero">
+    <div class="wrap book-wrap">
+      <div class="book-intro">
+        <Image src={hero} alt="" class="avatar" width={120} height={120} format="webp" />
+        <p class="eyebrow">Free · 20 minutes · No obligation</p>
+        <h1>Let's have a chat.</h1>
+        <p class="lead">Tell me where you are and two times that suit you. I'll confirm one and call you, on the phone or WhatsApp. Ask me anything about buying, living or doing business in Dubai.</p>
+        <p class="small">Prefer to message? <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp me</a> any time.</p>
+      </div>
+      <BookForm />
+    </div>
+  </section>
+</Base>
