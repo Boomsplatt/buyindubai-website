@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy policy | Buy In Dubai" description="How Buy In Dubai collects and uses your information.">
+  <section><div class="wrap" style="max-width:760px">
+    <h1>Privacy policy</h1>
+    <p class="small">DRAFT for Craig to review before launch. Last updated: December 2026.</p>
+    <h3>What I collect</h3>
+    <p>When you use a form on this site I collect your first name, email address, optional WhatsApp number and your answers to the 60-second check. I also use Google Analytics and Microsoft Clarity to understand how visitors use the site, and the Meta Pixel to measure advertising.</p>
+    <h3>How I use it</h3>
+    <p>To send you The Dubai Playbook, to follow up with information that matches your answers, and to contact you if you ask me to. Your details are stored securely with Cloudflare and Brevo, my email provider.</p>
+    <h3>Your choices</h3>
+    <p>You can unsubscribe from emails at any time using the link in each email, or ask me to delete your details by emailing <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <h3>Contact</h3>
+    <p>{site.fullName}, {site.email}.</p>
+  </div></section>
+</Base>

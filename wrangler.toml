@@ -1,0 +1,9 @@
+# Cloudflare Pages config. The D1 database id is filled in once Craig's Cloudflare account exists.
+name = "buyindubai"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "buyindubai-leads"
+database_id = "REPLACE_WITH_D1_ID"

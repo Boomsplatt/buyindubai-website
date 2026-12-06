@@ -1,0 +1,76 @@
+---
+// The 60-second Dubai check: one question per screen, contact details last.
+import { QUESTIONS } from '../../functions/lib/enquiry.js';
+---
+<form class="check" id="check-form" novalidate data-type="check">
+  <div class="progress" aria-hidden="true"><span></span></div>
+  {QUESTIONS.map((q, i) => (
+    <fieldset class="step-pane" data-step={i} hidden={i !== 0}>
+      <legend>{q.q}</legend>
+      <div class="options">
+        {q.options.map((o) => (
+          <label><input type="radio" name={q.key} value={o} required /> {o}</label>
+        ))}
+      </div>
+      <p class="err" data-err={q.key}></p>
+    </fieldset>
+  ))}
+  <fieldset class="step-pane" data-step={QUESTIONS.length} hidden>
+    <legend>Last step. Where should I send it?</legend>
+    <div class="field"><label for="c-name">First name</label><input id="c-name" name="name" autocomplete="given-name" required /><span class="err" data-err="name"></span></div>
+    <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required /><span class="err" data-err="email"></span></div>
+    <div class="field"><label for="c-phone">WhatsApp number (optional)</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="+61 4xx xxx xxx" /><span class="err" data-err="phone"></span></div>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+    <label class="consent"><input type="checkbox" name="consent" required /> <span>Yes, send me The Dubai Playbook and occasional emails about Dubai. I can unsubscribe at any time. See the <a href="/privacy">privacy policy</a>.</span></label>
+    <p class="err" data-err="consent"></p>
+    <p class="err" data-err="form"></p>
+  </fieldset>
+  <div class="check-nav">
+    <button type="button" class="btn btn-ghost" data-back hidden>Back</button>
+    <button type="button" class="btn" data-next>Next</button>
+    <button type="submit" class="btn" data-submit hidden>Show me my next step</button>
+  </div>
+</form>
+<script>
+  import { validate } from '../../functions/lib/enquiry.js';
+  import { submitEnquiry } from '../scripts/submit';
+  const form = document.getElementById('check-form') as HTMLFormElement;
+  const panes = [...form.querySelectorAll<HTMLElement>('.step-pane')];
+  const bar = form.querySelector<HTMLElement>('.progress span')!;
+  const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+  const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+  const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+  let i = 0;
+  const show = (n: number) => {
+    i = n;
+    panes.forEach((p, k) => (p.hidden = k !== n));
+    bar.style.width = `${(n / (panes.length - 1)) * 100}%`;
+    back.hidden = n === 0;
+    const last = n === panes.length - 1;
+    next.hidden = last; submit.hidden = !last;
+  };
+  const answered = () => {
+    const input = panes[i].querySelector<HTMLInputElement>('input[type=radio]:checked');
+    const err = panes[i].querySelector<HTMLElement>('.err');
+    if (!input && err) { err.textContent = 'Please pick one option.'; return false; }
+    if (err) err.textContent = '';
+    return true;
+  };
+  next.addEventListener('click', () => { if (answered()) show(i + 1); });
+  back.addEventListener('click', () => show(i - 1));
+  form.querySelectorAll('input[type=radio]').forEach((r) => r.addEventListener('change', () => setTimeout(() => { if (i < panes.length - 1) show(i + 1); }, 180)));
+  // Preselect "talk to Craig" when they came from a "Book a call" button.
+  if (location.hash === '#book') {
+    const talk = form.querySelector<HTMLInputElement>(`input[name=next][value="I'd like to talk to Craig"]`);
+    if (talk) talk.checked = true;
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const answers: Record<string, string> = {};
+    for (const p of panes) p.querySelectorAll<HTMLInputElement>('input[type=radio]:checked').forEach((r) => (answers[r.name] = r.value));
+    const input = { type: 'check', name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'), consent: fd.get('consent') === 'on', website: fd.get('website'), answers };
+    submitEnquiry(form, input, validate);
+  });
+  show(0);
+</script>

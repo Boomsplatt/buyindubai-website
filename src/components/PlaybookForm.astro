@@ -1,0 +1,22 @@
+---
+---
+<form class="check" id="playbook-form" novalidate>
+  <h3>Get The Dubai Playbook, free</h3>
+  <div class="field"><label for="p-name">First name</label><input id="p-name" name="name" autocomplete="given-name" required /><span class="err" data-err="name"></span></div>
+  <div class="field"><label for="p-email">Email</label><input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required /><span class="err" data-err="email"></span></div>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+  <label class="consent"><input type="checkbox" name="consent" required /> <span>Yes, email me The Dubai Playbook and occasional updates about Dubai. I can unsubscribe at any time. See the <a href="/privacy">privacy policy</a>.</span></label>
+  <p class="err" data-err="consent"></p>
+  <p class="err" data-err="form"></p>
+  <button type="submit" class="btn" style="width:100%">Send me the Playbook</button>
+</form>
+<script>
+  import { validate } from '../../functions/lib/enquiry.js';
+  import { submitEnquiry } from '../scripts/submit';
+  const form = document.getElementById('playbook-form') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    submitEnquiry(form, { type: 'playbook', name: fd.get('name'), email: fd.get('email'), consent: fd.get('consent') === 'on', website: fd.get('website') }, validate);
+  });
+</script>

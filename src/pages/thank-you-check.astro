@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Thanks | Buy In Dubai" description="Thanks for getting in touch." noindex>
+  <section class="hero"><div class="wrap center" style="max-width:720px;padding-bottom:64px">
+    <p class="eyebrow">{site.purpose}</p>
+    <h1>Thanks. Your next step is on its way.</h1>
+    <p class="lead">I've sent The Dubai Playbook to your inbox, plus a few notes that fit your answers over the next week or so. No calls unless you ask for one.</p>
+    <div class="btn-row" style="justify-content:center"><a class="btn" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">Message Craig on WhatsApp</a><a class="btn btn-ghost" href="/">Back to the homepage</a></div>
+  </div></section>
+</Base>

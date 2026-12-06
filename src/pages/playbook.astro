@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PlaybookForm from '../components/PlaybookForm.astro';
+import { Image } from 'astro:assets';
+import cover from '../assets/playbook-cover-01.png';
+---
+<Base title="The Dubai Playbook 2027 | Free guide for Australians | Buy In Dubai" description="How Australians can buy, invest, live and do business in Dubai. Free 23-page guide by Craig 'Rosie' Rosevear.">
+  <section class="hero">
+    <div class="wrap playbook-grid">
+      <Image src={cover} alt="Cover of The Dubai Playbook, 2027 edition" width={420} format="webp" loading="eager" />
+      <div>
+        <p class="eyebrow">Free guide · 2027 edition</p>
+        <h1>The Dubai Playbook</h1>
+        <p class="lead">How Australians can buy, invest, live and do business in Dubai. Written by an Aussie who lives here.</p>
+        <ul class="timeline">
+          <li>Buy &amp; Invest, and what it really costs</li>
+          <li>Property finance for non-residents</li>
+          <li>Business setup: free zone or mainland</li>
+          <li>The UAE Golden Visa, step by step</li>
+        </ul>
+        <PlaybookForm />
+      </div>
+    </div>
+  </section>
+</Base>

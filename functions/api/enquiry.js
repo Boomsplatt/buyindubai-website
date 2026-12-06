@@ -1,0 +1,64 @@
+// POST /api/enquiry — Cloudflare Pages Function.
+// Order matters: 1) validate, 2) write to D1, 3) send to Brevo, 4) record Brevo's answer on the same row.
+// Env vars (Cloudflare Pages > Settings > Variables): BREVO_API_KEY (secret), BREVO_LIST_PLAYBOOK,
+// BREVO_LIST_CHECK, NOTIFY_EMAIL, SENDER_EMAIL. D1 binding: DB.
+import { validate } from '../lib/enquiry.js';
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+
+export async function onRequestPost({ request, env }) {
+  let input;
+  try { input = await request.json(); } catch { return json({ ok: false, errors: { form: 'Bad request' } }, 400); }
+  if (input.website) return json({ ok: true }); // honeypot: bots fill hidden fields
+
+  const { ok, errors, value } = validate(input);
+  if (!ok) return json({ ok: false, errors }, 422);
+
+  const now = new Date().toISOString();
+  const utm = input.utm || {};
+  let rowId = null;
+  if (env.DB) {
+    const r = await env.DB.prepare(
+      `INSERT INTO lead_log (type, stage, name, email, phone, source, medium, campaign, landing, created_at, payload)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).bind(value.type, value.stage, value.name, value.email, value.phone, utm.source || null, utm.medium || null,
+      utm.campaign || null, input.landing || null, now, JSON.stringify(value)).run();
+    rowId = r.meta?.last_row_id ?? null;
+  }
+
+  let status = 0;
+  if (env.BREVO_API_KEY) {
+    const lists = [Number(value.type === 'playbook' ? env.BREVO_LIST_PLAYBOOK : env.BREVO_LIST_CHECK)].filter(Boolean);
+    const attributes = { FIRSTNAME: value.name, STAGE: value.stage, ...Object.fromEntries(Object.entries(value.answers).map(([k, v]) => [`CHECK_${k.toUpperCase()}`, v])) };
+    if (value.phone) attributes.WHATSAPP = value.phone;
+    try {
+      const res = await fetch('https://api.brevo.com/v3/contacts', {
+        method: 'POST',
+        headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({ email: value.email, attributes, listIds: lists, updateEnabled: true }),
+      });
+      status = res.status;
+      if (value.stage === 'ready' && env.NOTIFY_EMAIL && env.SENDER_EMAIL) {
+        const lines = Object.entries(value.answers).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join('<br>');
+        await fetch('https://api.brevo.com/v3/smtp/email', {
+          method: 'POST',
+          headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json' },
+          body: JSON.stringify({
+            sender: { email: env.SENDER_EMAIL, name: 'Buy In Dubai website' },
+            to: [{ email: env.NOTIFY_EMAIL }],
+            replyTo: { email: value.email, name: value.name },
+            subject: `Ready to talk: ${value.name}`,
+            htmlContent: `<p><b>${esc(value.name)}</b> wants to talk.<br>${esc(value.email)}<br>${esc(value.phone)}</p><p>${lines}</p>`,
+          }),
+        });
+      }
+    } catch { status = 599; }
+  }
+
+  if (env.DB && rowId) {
+    await env.DB.prepare('UPDATE lead_log SET webhook_status = ?, webhook_at = ? WHERE id = ?').bind(status, new Date().toISOString(), rowId).run();
+  }
+  // Brevo 201 = created, 204 = updated. Anything else: the lead is still safe in D1.
+  return json({ ok: true, stage: value.stage, delivered: status === 201 || status === 204 });
+}
