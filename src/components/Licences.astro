@@ -1,0 +1,21 @@
+---
+// "Licensed in 3 countries" band. Numbers come from src/data/site.ts.
+import { site } from '../data/site';
+---
+<section class="licences" aria-labelledby="lic-h">
+  <div class="wrap">
+    <div class="lic-head">
+      <p class="eyebrow">International experience</p>
+      <h2 id="lic-h">Licensed in 3 countries.</h2>
+      <p>Three major property markets, one Aussie who's worked in all of them. 15+ years of international real estate experience.</p>
+    </div>
+    <div class="lic-cards">
+      {site.licences.map((l) => (
+        <div class="lic-card">
+          <img src={`/flags/${l.flag}.svg`} alt={`${l.country} flag`} width="64" height="48" loading="lazy" />
+          <div><strong>{l.market}, {l.country}</strong><span>{l.label} {l.number}</span></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

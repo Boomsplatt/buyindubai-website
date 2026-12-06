@@ -95,3 +95,16 @@ table.compare{width:100%;border-collapse:collapse;margin:16px 0;font-size:.97rem
 .playbook-grid img{border-radius:8px;box-shadow:0 20px 40px rgba(19,38,63,.25)}
 @media(max-width:800px){.playbook-grid{grid-template-columns:1fr}.playbook-grid img{max-width:260px;margin:0 auto}}
 @media(min-width:1100px){.hero-note{white-space:nowrap}}
+.flags{display:inline-flex;gap:6px;vertical-align:middle}.flags img{border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 10px;font-size:.95rem;color:var(--navy);margin:0 0 16px;box-shadow:0 4px 14px rgba(19,38,63,.08)}
+.licences{background:var(--navy-2);color:#dfe6f0;padding:48px 0}
+.licences .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center}
+.licences h2{color:#fff;margin:0 0 .3em}.licences .eyebrow{color:var(--gold)}.lic-head p:last-child{margin:0;color:#c9d3e0}
+.lic-cards{display:grid;gap:12px}
+.lic-card{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 18px}
+.lic-card img{width:56px;height:42px;border-radius:4px;flex:none}
+.lic-card strong{display:block;color:#fff}.lic-card span{color:var(--gold);font-weight:600;font-size:.95rem}
+@media(max-width:800px){.licences .wrap{grid-template-columns:1fr}}
+.lic-box{display:flex;gap:14px;align-items:flex-start;background:var(--sand);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;margin:16px 0}.lic-box p{margin:0}.lic-box .flags{flex:none;margin-top:3px}
+@media(max-width:480px){.lic-box{flex-direction:column;gap:8px}}
+.footer-lic{color:#fff}.footer-lic .flags{margin-right:8px}

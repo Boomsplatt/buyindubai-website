@@ -13,9 +13,9 @@ export const site = {
   phoneUAE: '+971 58 649 4488',
   whatsapp: '971586494488',
   licences: [
-    { label: 'Dubai RERA BRN', number: '101813' },
-    { label: 'NSW', number: '20155507' },
-    { label: 'California DRE', number: '02247251' },
+    { flag: 'ae', country: 'UAE', market: 'Dubai', label: 'RERA BRN', number: '101813' },
+    { flag: 'au', country: 'Australia', market: 'New South Wales', label: 'Licence', number: '20155507' },
+    { flag: 'us', country: 'USA', market: 'California', label: 'DRE', number: '02247251' },
   ],
   purpose: 'Inform. Educate. Inspire. Connect.',
   promise: 'Straight Answers. International Experience. Local Dubai Knowledge.',

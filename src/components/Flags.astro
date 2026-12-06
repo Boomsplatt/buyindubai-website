@@ -1,0 +1,6 @@
+---
+import { site } from '../data/site';
+interface Props { size?: number }
+const { size = 28 } = Astro.props;
+---
+<span class="flags">{site.licences.map((l) => <img src={`/flags/${l.flag}.svg`} alt={`${l.country} flag`} width={Math.round(size * 4 / 3)} height={size} />)}</span>

@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Check from '../components/Check.astro';
+import Flags from '../components/Flags.astro';
+import Licences from '../components/Licences.astro';
 import { Image } from 'astro:assets';
 import hero from '../assets/craig-hero.png';
 import downtown from '../assets/craig-downtown.jpg';
@@ -10,6 +12,7 @@ import { site, yields, comparison, stats, statsSource, faqs } from '../data/site
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
+        <p class="hero-badge"><Flags size={20} /> <span>Licensed in <strong>3 countries</strong></span></p>
         <p class="eyebrow">{site.fullName} · Your Aussie agent in Dubai</p>
         <h1>Dubai property, explained by an Aussie who lives here.</h1>
         <p class="lead">G'day, I'm Craig. I've sold real estate in Australia, Los Angeles and now Dubai. I'll show you the real numbers, the right areas and the traps to avoid, in plain English.</p>
@@ -25,9 +28,7 @@ import { site, yields, comparison, stats, statsSource, faqs } from '../data/site
     </div>
   </section>
 
-  <div class="licence-strip">
-    <div class="wrap"><strong>Licensed in 3 countries</strong> · Dubai, UAE (RERA BRN 101813) · California, USA (DRE 02247251) · NSW, Australia (20155507) · 15+ years’ international experience</div>
-  </div>
+  <Licences />
 
   <section class="philosophy">
     <div class="wrap">
@@ -115,8 +116,8 @@ import { site, yields, comparison, stats, statsSource, faqs } from '../data/site
           <li>Marketing degree from the University of Newcastle</li>
           <li>Trained under Australia's #1 auctioneer, Damien Cooley</li>
           <li>Moved to Dubai myself and now work here every day</li>
-          <li>Licensed in 3 countries, with experience in 3 major property markets: Dubai (RERA BRN 101813), California (DRE 02247251) and New South Wales (20155507)</li>
         </ul>
+        <div class="lic-box"><Flags size={22} /><p><strong>Licensed in 3 countries</strong>, with experience in 3 major property markets: Dubai (RERA BRN 101813), California (DRE 02247251) and New South Wales (20155507).</p></div>
         <p>No confusing jargon, no exaggerated promises, no sales pressure. Just genuine Australian guidance so you can decide with confidence.</p>
         <p class="promise-line">{site.promise}</p>
         <p class="signature">Craig</p>
