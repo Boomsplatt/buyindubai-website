@@ -73,7 +73,7 @@ export function playbookEmail(name, origin) {
     subject: 'Your Dubai Playbook 2027',
     html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1d2330;max-width:560px">
 <p>G'day ${first},</p>
-<p>Thanks for grabbing <b>The Dubai Playbook 2027</b>. It's my plain-English guide for Australians looking at Dubai: the real numbers, the right areas and the traps to avoid.</p>
+<p>Thanks for requesting <b>The Dubai Playbook 2027</b>. It's my no-nonsense guide for Australians looking at Dubai: the real numbers, the right areas and the traps to avoid.</p>
 <p style="margin:28px 0"><a href="${link}" style="background:#d4a64a;color:#13263f;font-weight:bold;text-decoration:none;padding:14px 26px;border-radius:999px;display:inline-block">Download the Playbook (PDF)</a></p>
 <p>If you have a question as you read it, just reply to this email or WhatsApp me. No obligation. Just an honest conversation.</p>
 <p>Cheers,<br>Craig 'Rosie' Rosevear<br>Buy In Dubai</p>
