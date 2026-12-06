@@ -28,6 +28,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   let status = 0;
+  let notify = 0;
   if (env.BREVO_API_KEY) {
     const lists = [Number(value.type === 'playbook' ? env.BREVO_LIST_PLAYBOOK : env.BREVO_LIST_CHECK)].filter(Boolean);
     const attributes = { FIRSTNAME: value.name, STAGE: value.stage, ...Object.fromEntries(Object.entries(value.answers).map(([k, v]) => [`CHECK_${k.toUpperCase()}`, v])) };
@@ -41,7 +42,7 @@ export async function onRequestPost({ request, env }) {
       status = res.status;
       if (value.stage === 'ready' && env.NOTIFY_EMAIL && env.SENDER_EMAIL) {
         const lines = Object.entries(value.answers).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join('<br>');
-        await fetch('https://api.brevo.com/v3/smtp/email', {
+        const n = await fetch('https://api.brevo.com/v3/smtp/email', {
           method: 'POST',
           headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json' },
           body: JSON.stringify({
@@ -52,6 +53,7 @@ export async function onRequestPost({ request, env }) {
             htmlContent: `<p><b>${esc(value.name)}</b> wants to talk.<br>${esc(value.email)}<br>${esc(value.phone)}</p><p>${lines}</p>`,
           }),
         });
+        notify = n.status;
       }
     } catch { status = 599; }
   }
@@ -60,5 +62,6 @@ export async function onRequestPost({ request, env }) {
     await env.DB.prepare('UPDATE lead_log SET webhook_status = ?, webhook_at = ? WHERE id = ?').bind(status, new Date().toISOString(), rowId).run();
   }
   // Brevo 201 = created, 204 = updated. Anything else: the lead is still safe in D1.
-  return json({ ok: true, stage: value.stage, delivered: status === 201 || status === 204 });
+  // brevo/notify are HTTP status codes only (0 = not configured), so a test can see where it stopped.
+  return json({ ok: true, stage: value.stage, delivered: status === 201 || status === 204, brevo: status, notify, saved: Boolean(rowId) });
 }
