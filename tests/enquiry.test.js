@@ -54,5 +54,25 @@ test('call request needs phone, city and two day/time options; no consent box', 
   assert.equal(good.ok, true);
   assert.equal(good.value.stage, 'ready');
   assert.equal(good.value.answers.city, 'Perth');
-  assert.match(good.value.answers.option1, /2026-12-10 at 18:30/);
+  assert.equal(good.value.answers.option1, 'Thu 10 Dec, 6:30 pm');
+});
+
+import { readFileSync } from 'node:fs';
+import { prettySlot, callConfirmEmail, CONTACT } from '../functions/lib/enquiry.js';
+
+test('slot reads like a person wrote it', () => {
+  assert.equal(prettySlot('2026-12-08', '18:30'), 'Tue 8 Dec, 6:30 pm');
+  assert.equal(prettySlot('2026-12-09', '00:15'), 'Wed 9 Dec, 12:15 am');
+});
+
+test('call confirmation repeats both times and the city, escaped', () => {
+  const m = callConfirmEmail({ name: 'Jo', answers: { city: '<Perth>', option1: 'Tue 8 Dec, 6:30 pm', option2: 'Wed 9 Dec, 9:00 am' } });
+  assert.match(m.html, /Tue 8 Dec, 6:30 pm/);
+  assert.match(m.html, /Wed 9 Dec, 9:00 am/);
+  assert.ok(m.html.includes('&lt;Perth&gt;'));
+});
+
+test('email contact details match src/data/site.ts', () => {
+  const site = readFileSync(new URL('../src/data/site.ts', import.meta.url), 'utf8');
+  for (const v of Object.values(CONTACT)) assert.ok(site.includes(`'${v}'`), v);
 });

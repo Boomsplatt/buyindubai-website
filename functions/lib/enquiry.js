@@ -50,7 +50,7 @@ export function validate(input) {
       const time = String(input[`time${n}`] || '').trim();
       if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) errors[`day${n}`] = 'Please pick a day.';
       if (!/^\d{2}:\d{2}$/.test(time)) errors[`time${n}`] = 'Please pick a time.';
-      if (!errors[`day${n}`] && !errors[`time${n}`]) answers[`option${n}`] = `${day} at ${time} (their time)`;
+      if (!errors[`day${n}`] && !errors[`time${n}`]) answers[`option${n}`] = prettySlot(day, time);
     }
     const note = String(input.note || '').trim();
     if (note) answers.topic = note.slice(0, 500);
@@ -99,6 +99,42 @@ export function playbookEmail(name, origin) {
 <p>If you have a question as you read it, just reply to this email or WhatsApp me. No obligation. Just an honest conversation.</p>
 <p>Cheers,<br>Craig 'Rosie' Rosevear<br>Buy In Dubai</p>
 <p style="font-size:13px;color:#5b6474">If the button doesn't work, copy this link: ${link}</p>
+</div>`,
+  };
+}
+
+// Contact details for emails. Keep in step with src/data/site.ts (a test checks they match).
+export const CONTACT = { phoneAU: '0425 342 182', phoneUAE: '+971 58 649 4488', whatsapp: '971586494488', email: 'craig@buyindubai.com.au' };
+
+// "2026-12-08", "18:30" -> "Tue 8 Dec, 6:30 pm"
+export function prettySlot(day, time) {
+  const d = new Date(`${day}T00:00:00Z`);
+  const date = isNaN(d) ? day : d.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(/,/g, '');
+  const [h, m] = time.split(':').map(Number);
+  const t = Number.isFinite(h) ? `${((h + 11) % 12) + 1}:${String(m || 0).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}` : time;
+  return `${date}, ${t}`;
+}
+
+// Confirmation to the person who asked for a call.
+export function callConfirmEmail(value) {
+  const first = escHtml(String(value.name || '').split(' ')[0] || 'there');
+  const city = escHtml(value.answers?.city || '');
+  const o1 = escHtml(value.answers?.option1 || '');
+  const o2 = escHtml(value.answers?.option2 || '');
+  return {
+    subject: 'Your call with Craig: request received',
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1d2330;max-width:560px">
+<p>G'day ${first},</p>
+<p>Thanks for asking for a call. Here's what you sent me:</p>
+<table style="border-collapse:collapse;margin:8px 0 20px;font-size:16px">
+<tr><td style="padding:6px 16px 6px 0;color:#5b6474">Option 1</td><td style="padding:6px 0"><b>${o1}</b></td></tr>
+<tr><td style="padding:6px 16px 6px 0;color:#5b6474">Option 2</td><td style="padding:6px 0"><b>${o2}</b></td></tr>
+<tr><td style="padding:6px 16px 6px 0;color:#5b6474">Your city</td><td style="padding:6px 0"><b>${city}</b> (times are your local time)</td></tr>
+</table>
+<p>I'll confirm one of those times within a day, by email or WhatsApp. If neither works for me, I'll suggest another.</p>
+<p>Need to change something? Just reply to this email, or message me on <a href="https://wa.me/${CONTACT.whatsapp}" style="color:#b8892f">WhatsApp</a>.</p>
+<p>Cheers,<br>Craig 'Rosie' Rosevear<br>Buy In Dubai</p>
+<p style="font-size:13px;color:#5b6474">AU ${CONTACT.phoneAU} · UAE ${CONTACT.phoneUAE} · ${CONTACT.email}</p>
 </div>`,
   };
 }
