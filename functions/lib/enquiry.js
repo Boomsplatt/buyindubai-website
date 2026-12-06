@@ -55,3 +55,29 @@ export function whatsappText(value) {
 export function whatsappLink(number, value) {
   return `https://wa.me/${number}?text=${encodeURIComponent(whatsappText(value))}`;
 }
+
+export const PLAYBOOK_PATH = '/downloads/The-Dubai-Playbook-2027.pdf';
+
+const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Who gets the Playbook email: every Playbook sign-up, plus anyone in the check who picked "Just send me the Playbook".
+export function wantsPlaybook(value) {
+  return value.type === 'playbook' || value.answers?.next === 'Just send me the Playbook';
+}
+
+// The Playbook delivery email, sent by the website through Brevo (no Brevo automation needed).
+export function playbookEmail(name, origin) {
+  const link = `${origin}${PLAYBOOK_PATH}`;
+  const first = escHtml(String(name || '').split(' ')[0] || 'there');
+  return {
+    subject: 'Your Dubai Playbook 2027',
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1d2330;max-width:560px">
+<p>G'day ${first},</p>
+<p>Thanks for grabbing <b>The Dubai Playbook 2027</b>. It's my plain-English guide for Australians looking at Dubai: the real numbers, the right areas and the traps to avoid.</p>
+<p style="margin:28px 0"><a href="${link}" style="background:#d4a64a;color:#13263f;font-weight:bold;text-decoration:none;padding:14px 26px;border-radius:999px;display:inline-block">Download the Playbook (PDF)</a></p>
+<p>If you have a question as you read it, just reply to this email or WhatsApp me. No obligation. Just an honest conversation.</p>
+<p>Cheers,<br>Craig 'Rosie' Rosevear<br>Buy In Dubai</p>
+<p style="font-size:13px;color:#5b6474">If the button doesn't work, copy this link: ${link}</p>
+</div>`,
+  };
+}

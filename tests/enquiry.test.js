@@ -32,3 +32,17 @@ test('WhatsApp fallback carries the whole enquiry', () => {
   assert.match(t, /jo@example.com/);
   assert.match(t, /Rough property budget\? Under A\$500k/);
 });
+
+import { wantsPlaybook, playbookEmail } from '../functions/lib/enquiry.js';
+
+test('Playbook email goes to sign-ups and to check answers that ask for it', () => {
+  assert.equal(wantsPlaybook({ type: 'playbook', answers: {} }), true);
+  assert.equal(wantsPlaybook({ type: 'check', answers: { next: 'Just send me the Playbook' } }), true);
+  assert.equal(wantsPlaybook({ type: 'check', answers: { next: "I'd like to talk to Craig" } }), false);
+});
+
+test('Playbook email links to the PDF and escapes the name', () => {
+  const m = playbookEmail('<b>Sam</b> Smith', 'https://buyindubai.com.au');
+  assert.match(m.html, /https:\/\/buyindubai\.com\.au\/downloads\/The-Dubai-Playbook-2027\.pdf/);
+  assert.ok(!m.html.includes('<b>Sam</b>'));
+});
