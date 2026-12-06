@@ -1,0 +1,11 @@
+# Old Hostinger pages -> sections of the new homepage (301 keeps Google rankings and old links working)
+/why-dubai        /#numbers  301
+/buy              /#help     301
+/sell             /#help     301
+/rent             /#help     301
+/finance          /#help     301
+/business-setup   /#help     301
+/golden-visa      /#help     301
+/about            /#about    301
+/connect          /#check    301
+/blog-list        /          301
