@@ -1,12 +1,12 @@
 [hidden]{display:none!important}
 :root{--navy:#13263f;--navy-2:#1c3557;--gold:#d4a64a;--gold-2:#b8892f;--sand:#faf6ef;--ink:#1d2330;--muted:#5b6474;--line:#e6e1d8;--radius:14px;
---font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:var(--font)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--font);color:var(--ink);line-height:1.6;font-size:17px;background:#fff}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--navy-2)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--serif);line-height:1.15;color:var(--navy);margin:0 0 .5em}
+h1,h2,h3{font-family:var(--font);font-weight:800;letter-spacing:-.02em;line-height:1.12;color:var(--navy);margin:0 0 .5em}
 h1{font-size:clamp(2rem,5vw,3.2rem)}h2{font-size:clamp(1.6rem,3.5vw,2.4rem)}h3{font-size:1.25rem}
 section{padding:72px 0}
 .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:700;color:var(--gold-2);margin:0 0 .75em}
@@ -20,7 +20,9 @@ section{padding:72px 0}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 12px}
 .site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
-.logo{font-family:var(--serif);font-weight:700;font-size:1.35rem;color:var(--navy);text-decoration:none}.logo span{color:var(--gold-2)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:var(--navy);text-decoration:none}.logo img{width:56px;height:56px}.logo-text span{color:var(--gold-2)}
+.header-inner{min-height:72px}.footer-logo{width:80px;height:80px;margin-bottom:12px}
+@media(max-width:480px){.logo-text{display:none}.logo img{width:52px;height:52px}}
 nav{display:flex;align-items:center;gap:20px}nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem}
 @media(max-width:760px){nav a:not(.btn){display:none}}
 .hero{padding:40px 0 0;background:linear-gradient(180deg,var(--sand),#fff)}

@@ -2,6 +2,8 @@
 // Shared shell: head tags, analytics, header, footer, WhatsApp button.
 import { site } from '../data/site';
 import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
 interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex = false } = Astro.props;
 const gaId = import.meta.env.PUBLIC_GA_ID; // set in Cloudflare Pages env vars
@@ -22,7 +24,9 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("G'day Crai
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:image" content={new URL('/icon-512.png', Astro.site)} />
   <link rel="sitemap" href="/sitemap-index.xml" />
   {gaId && (
     <>
@@ -47,7 +51,7 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("G'day Crai
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="/" class="logo">Buy In <span>Dubai</span></a>
+      <a href="/" class="logo"><Image src={logo} alt="Buy In Dubai" width={112} height={112} format="webp" loading="eager" /><span class="logo-text">Buy In <span>Dubai</span></span></a>
       <nav aria-label="Main">
         <a href="/#numbers">Why Dubai</a>
         <a href="/#help">How I help</a>
@@ -60,6 +64,7 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("G'day Crai
   <main><slot /></main>
   <footer class="site-footer">
     <div class="wrap">
+      <Image src={logo} alt="" width={160} height={160} format="webp" class="footer-logo" />
       <p class="footer-brand">{site.fullName} · {site.tagline}</p>
       <p>{site.licences.map((l) => `${l.label} ${l.number}`).join(' · ')}</p>
       <p>AU <a href={`tel:${site.phoneAUIntl}`}>{site.phoneAU}</a> · UAE <a href={`tel:+${site.whatsapp}`}>{site.phoneUAE}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
