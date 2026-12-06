@@ -29,7 +29,7 @@ nav{display:flex;align-items:center;gap:20px}nav a{text-decoration:none;color:va
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero-copy{padding-bottom:8px}
 .hero-photo img{border-radius:var(--radius);object-fit:cover;width:100%;max-height:640px;object-position:center top}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-photo{order:-1}.hero-photo img{max-height:380px;border-radius:var(--radius)}.hero-copy{padding-bottom:32px}}
+@media(max-width:860px){.hero{padding:24px 0 40px}.hero-grid{grid-template-columns:1fr;gap:24px}.hero-photo img{max-height:440px;object-position:center 15%;border-radius:var(--radius)}.hero-copy{padding-bottom:0}.hero-badge{font-size:.85rem;white-space:nowrap;padding:6px 12px 6px 8px;gap:8px}.hero-badge img{height:15px;width:auto}}
 .licence-strip{background:var(--navy);color:#dfe6f0;font-size:.9rem;padding:14px 0;text-align:center}
 .licence-strip strong{color:var(--gold)}
 .philosophy{background:var(--navy);color:#e9eef5;text-align:center;padding:64px 0;border-top:1px solid rgba(255,255,255,.08)}
