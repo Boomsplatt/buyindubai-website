@@ -37,11 +37,18 @@ export async function onRequestPost({ request, env }) {
     const attributes = { FIRSTNAME: value.name, STAGE: value.stage, ...Object.fromEntries(Object.entries(value.answers).map(([k, v]) => [`CHECK_${k.toUpperCase()}`, v])) };
     if (value.phone) attributes.WHATSAPP = value.phone;
     try {
-      const res = await fetch('https://api.brevo.com/v3/contacts', {
+      const addContact = (attrs) => fetch('https://api.brevo.com/v3/contacts', {
         method: 'POST',
         headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ email: value.email, attributes, listIds: lists, updateEnabled: true }),
+        body: JSON.stringify({ email: value.email, attributes: attrs, listIds: lists, updateEnabled: true }),
       });
+      let res = await addContact(attributes);
+      // Brevo rejects a phone number that another contact already has. Keep the lead: retry without it
+      // (the number is still in D1 and in Craig's alert email).
+      if (res.status === 400 && attributes.WHATSAPP) {
+        const { WHATSAPP, ...rest } = attributes;
+        res = await addContact(rest);
+      }
       status = res.status;
       if (value.stage === 'ready' && env.NOTIFY_EMAIL && env.SENDER_EMAIL) {
         const lines = Object.entries(value.answers).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join('<br>');

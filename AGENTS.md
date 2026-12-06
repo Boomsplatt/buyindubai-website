@@ -19,3 +19,7 @@ The site only added sign-ups to a Brevo list and relied on a Brevo automation th
 so nobody got the Playbook. Fixed by sending it from functions/api/enquiry.js via Brevo's transactional API
 (PDF at /downloads/). The API response now reports status codes (brevo, notify, playbook, saved) for testing.
 Cost: sign-ups between going live (~08:12 UTC) and ~10:15 UTC got no email.
+
+## 2026-12-06: Brevo 400 when a phone number is already on another contact
+Brevo treats the WHATSAPP/SMS number as unique. A second contact with the same number gets 400 and is not added to the
+list. enquiry.js now retries without the number. Cost: one test lead missing from Brevo (it was safe in D1).
