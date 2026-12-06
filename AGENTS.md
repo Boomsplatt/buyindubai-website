@@ -13,3 +13,9 @@ Add one entry per trap: date, what happened, what it cost, the fix.
 Pasting `migrations/0001_init.sql` into the Cloudflare D1 console gives "near migrations: syntax error". The console
 runs one statement per Execute, so paste each CREATE TABLE as one line. Cost: one confused round trip with Craig.
 New Pages variables and bindings only apply to deploys made after they are saved: redeploy after any change.
+
+## 2026-12-06: Playbook email was never sent
+The site only added sign-ups to a Brevo list and relied on a Brevo automation that was attached to an old list (#3),
+so nobody got the Playbook. Fixed by sending it from functions/api/enquiry.js via Brevo's transactional API
+(PDF at /downloads/). The API response now reports status codes (brevo, notify, playbook, saved) for testing.
+Cost: sign-ups between going live (~08:12 UTC) and ~10:15 UTC got no email.
